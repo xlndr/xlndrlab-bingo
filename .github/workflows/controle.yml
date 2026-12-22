@@ -1,0 +1,19 @@
+# Contrôle à chaque PR et à chaque push sur main : secrets dans l'historique, puis tests. Ne publie rien :
+# la publication reste GitHub Pages depuis main (racine).
+name: Contrôle
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: { contents: read }
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Aucun secret dans l'historique (gitleaks)
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 detect --source /repo --redact --no-banner
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test

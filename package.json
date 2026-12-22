@@ -1,0 +1,10 @@
+{
+  "name": "bingo-famille",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Bingo famille (PWA hors ligne, xlndr lab)",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "npx http-server . -p 8080 -c-1"
+  }
+}
