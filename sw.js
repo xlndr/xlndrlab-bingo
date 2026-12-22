@@ -1,5 +1,5 @@
 /* Bingo famille : cache hors ligne. Changer VERSION à chaque mise en ligne. */
-const VERSION='bingo-0.1.0';
+const VERSION='bingo-0.1.1';
 const FILES=['./','index.html','legal.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','xlndr-compte.js',
  'kit/xlndr-kit.js','kit/modules/saison.js','kit/modules/xlndr-labo.js','kit/modules/xlndr-consent.js','kit/modules/xlndr-install.js','kit/collecte.json','kit/themes/themes.json'];
 const themesCss=()=>fetch('kit/themes/themes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{themes:[]})
