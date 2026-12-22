@@ -24,13 +24,15 @@ test('service worker : VERSION identique à package.json, tous les fichiers du c
   assert.ok(v, 'VERSION'); assert.strictEqual(v[1], JSON.parse(lire('package.json')).version);
   const liste = sw.match(/const FILES=\[([\s\S]*?)\];/)[1].match(/'([^']+)'/g).map(s => s.slice(1, -1));
   for (const f of liste) if (f !== './') assert.ok(fs.existsSync(path.join(root, f)), 'manquant : ' + f);
-  assert.ok(!/['"]\//.test(liste.join()), 'chemins relatifs seulement');
+  assert.ok(!liste.some(f => f.startsWith('/')), 'chemins relatifs seulement');
 });
 
 test('pages : CSP, manifest lié, service worker enregistré, pas de ressource externe', () => {
   for (const f of ['index.html', 'legal.html']) {
     const h = lire(f);
     assert.match(h, /http-equiv="Content-Security-Policy"/, f + ' sans CSP');
+    const csp = h.match(/Content-Security-Policy" content="([^"]*)"/)[1];
+    for (const d of ["default-src 'self'", "connect-src 'self' https://compte.xlndrlab.online", "object-src 'none'", "base-uri 'self'"]) assert.ok(csp.includes(d), f + ' CSP sans ' + d);
     assert.ok(!/(src|href)="https?:\/\/(?!xlndr\.github\.io)/.test(h.replace(/<a [^>]*>/g, '')), f + ' charge une ressource externe');
   }
   const i = lire('index.html');
