@@ -1,0 +1,2 @@
+Bingo famille v0.1.0 (xlndr lab) : PWA statique, 0 serveur. Herite du socle : kit (themes, saison), compte xlndr lab (facultatif), consentement 3 niveaux, mesure niveau 1 (envoi coupe tant que envoi_auto_n1 est faux), installation, page legale.
+Teste : iPhone 13 (WebKit emule) et Pixel 5, partie + rechargement + fenetre Mes choix, 0 erreur console. A publier : GitHub Pages (depot xlndrlab-bingo, a creer).

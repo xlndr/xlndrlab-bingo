@@ -1,0 +1,15 @@
+{
+ "format": "xlndr-collecte/v1",
+ "app": "bingo",
+ "nom": "Bingo famille",
+ "version": 1,
+ "envoi_auto_n1": false,
+ "note": "PROJET non déployé côté serveur : activation sur accord du pilote (la copie serveur de ce fichier doit être enregistrée). Tant que envoi_auto_n1 est faux, rien ne quitte le téléphone.",
+ "donnees": [
+  {"cle": "parties", "niveau": 1, "libelle": "Parties commencées", "finalite": "améliorer l'app", "decision": "mesurer l'usage de la fonction principale", "duree": "24 mois"},
+  {"cle": "tirages", "niveau": 1, "libelle": "Boules tirées", "finalite": "améliorer l'app", "decision": "mesurer l'usage de la fonction principale", "duree": "24 mois"},
+  {"cle": "voix", "niveau": 1, "libelle": "Activations de la voix", "finalite": "améliorer l'app", "decision": "garder, couper ou améliorer une fonction", "duree": "24 mois"},
+  {"cle": "installations", "niveau": 1, "libelle": "Installations écran d'accueil (totaux)", "finalite": "améliorer l'app", "decision": "garder, couper ou améliorer une fonction", "duree": "24 mois"},
+  {"cle": "compte_id", "niveau": 2, "libelle": "Identifiant et e-mail du compte xlndr lab (si connecté·e)", "finalite": "service du compte", "decision": "retrouver achats et choix", "duree": "durée du compte"}
+ ]
+}
