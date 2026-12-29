@@ -29,11 +29,13 @@ test('service worker : version identique à package.json et à la fiche, tous le
 });
 
 test('pages : CSP, manifest lié, service worker enregistré, pas de ressource externe', () => {
-  for (const f of ['index.html', 'legal.html']) {   // legal.html est fabriquée par le socle, sans CSP : seule la règle « pas de ressource externe » s'y applique
+  for (const f of ['index.html', 'legal.html']) {   // legal.html est fabriquée par le socle (sans CSP) : on y contrôle seulement « pas de ressource externe »
     const h = lire(f);
-    if (f === 'index.html') assert.match(h, /http-equiv="Content-Security-Policy"/, f + ' sans CSP');
-    const csp = f === 'index.html' ? h.match(/Content-Security-Policy" content="([^"]*)"/)[1] : "default-src 'self' connect-src 'self' https://compte.xlndrlab.online object-src 'none' base-uri 'self'";
-    for (const d of ["default-src 'self'", "connect-src 'self' https://compte.xlndrlab.online", "object-src 'none'", "base-uri 'self'"]) assert.ok(csp.includes(d), f + ' CSP sans ' + d);
+    if (f === 'index.html') {
+      assert.match(h, /http-equiv="Content-Security-Policy"/, f + ' sans CSP');
+      const csp = h.match(/Content-Security-Policy" content="([^"]*)"/)[1];
+      for (const d of ["default-src 'self'", "connect-src 'self' https://compte.xlndrlab.online", "object-src 'none'", "base-uri 'self'"]) assert.ok(csp.includes(d), f + ' CSP sans ' + d);
+    }
     assert.ok(!/(src|href)="https?:\/\/(?!xlndr\.github\.io)/.test(h.replace(/<a [^>]*>/g, '')), f + ' charge une ressource externe');
   }
   const i = lire('index.html');
