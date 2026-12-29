@@ -10,12 +10,19 @@
 <meta name="theme-color" content="#1f2a44">
 <title>Bingo famille · xlndr lab</title>
 <!-- Kit commun xlndr lab : thème (DA) choisi dans kit/themes/<id>/. Changer de DA = changer data-theme. -->
-<script src="kit/modules/saison.js"></script>
-<script src="kit/xlndr-kit.js" data-app="bingo" data-theme="bingo"></script>
-<script src="xlndr-compte.js" defer></script>
-<script src="kit/modules/xlndr-labo.js" data-app="bingo" defer></script>
-<script src="kit/modules/xlndr-consent.js" data-app="bingo" data-v="1" defer></script>
-<script src="kit/modules/xlndr-install.js" data-app="bingo" defer></script>
+<!-- socle:scripts:debut -->
+<script src="kit/modules/saison.js?v=a8e57c0f"></script>
+<script src="kit/xlndr-kit.js?v=8db5f84a" data-app="bingo" data-theme="bingo"></script>
+<script src="xlndr-compte.js?v=772f9f65" defer></script>
+<script src="kit/droits.js?v=7c81b3a6" defer></script>
+<script src="kit/modules/droits-calcul.js?v=b21f5e93" defer></script>
+<script src="kit/modules/xlndr-droits.js?v=d65e6504" defer></script>
+<script src="kit/modules/xlndr-labo.js?v=84f8bf19" data-app="bingo" defer></script>
+<script src="kit/modules/xlndr-consent.js?v=aa211432" data-app="bingo" data-v="1" defer></script>
+<script src="kit/modules/xlndr-install.js?v=de43ff9e" data-app="bingo" defer></script>
+<script src="kit/modules/xlndr-signal.js?v=af685ecc" data-app="bingo" defer></script>
+<script src="kit/modules/xlndr-socle.js?v=b6887792" data-app="bingo" data-nom="Bingo famille" data-accent="#ffb703" defer></script>
+<!-- socle:scripts:fin -->
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -60,7 +67,7 @@ label{display:inline-flex;align-items:center;gap:6px}
   <div class="row"><button id="start">Commencer la partie</button></div>
   <p class="note">Tout reste sur ton téléphone. Aucun compte, aucune donnée envoyée.</p>
   <p class="note"><a href="legal.html" style="color:inherit">Mentions légales et confidentialité</a></p>
-  <div class="row"><button class="sec" id="theme0">🎨 Thèmes</button><button class="sec" id="mc0">🔒 Mes choix</button></div>
+  <div class="row"><button class="sec" data-xs="themes">🎨 Thèmes</button><button class="sec" data-xs="choix">🔒 Mes choix</button></div>
 </section>
 
 <section id="game" class="hide">
@@ -75,7 +82,7 @@ label{display:inline-flex;align-items:center;gap:6px}
     <label><input type="checkbox" id="voice" style="width:44px;height:44px"> 🔊 Voix</label>
   </div>
   <div class="row">
-    <button class="sec" id="theme">🎨 Thèmes</button><button class="sec" id="bCompte" hidden>👤 Compte</button><button class="sec" id="mc">🔒 Mes choix</button>
+    <button class="sec" data-xs="themes">🎨 Thèmes</button><button class="sec" data-xs="compte" hidden>👤 Compte</button><button class="sec" data-xs="choix">🔒 Mes choix</button><button class="sec" data-xs="signaler">📱 Ça marche pas sur mon iPhone</button>
   </div>
   <div id="count"></div>
   <h2>Historique des tirages (du plus récent au plus ancien)</h2>
@@ -120,12 +127,7 @@ $('undo').onclick=()=>{S.drawn.pop();save();render()};
 let rt;$('reset').onclick=()=>{if($('reset').dataset.c){clearTimeout(rt);delete $('reset').dataset.c;$('reset').textContent='Nouvelle partie';S=null;try{localStorage.removeItem('bingo')}catch(e){}render()}else{$('reset').dataset.c=1;$('reset').textContent='Confirmer ?';rt=setTimeout(()=>{delete $('reset').dataset.c;$('reset').textContent='Nouvelle partie'},3000)}};
 
 $('voice').addEventListener('change',e=>{if(e.target.checked)LB('voix')});
-function openTheme(){if(window.XK)XK.ouvrirSelecteur()}
-$('theme').onclick=$('theme0').onclick=openTheme;
-$('mc').onclick=$('mc0').onclick=()=>{if(window.XlndrConsent)XlndrConsent.ouvrir()};
-addEventListener('DOMContentLoaded',()=>{if(!window.XlndrCompte)return;const b=$('bCompte');b.hidden=false;b.onclick=()=>XlndrCompte.ouvrir();XlndrCompte.init({app:'bingo',nom:'Bingo famille',accent:'#ffb703'})});
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>

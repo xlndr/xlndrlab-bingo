@@ -1,0 +1,2 @@
+/* Fabriqué par l’outil du socle. Ne pas modifier à la main. */
+self.XS_SOCLE={"version":"1.15.2","fichiers":["kit/modules/saison.js?v=a8e57c0f","kit/xlndr-kit.js?v=8db5f84a","xlndr-compte.js?v=772f9f65","kit/droits.js?v=7c81b3a6","kit/modules/droits-calcul.js?v=b21f5e93","kit/modules/xlndr-droits.js?v=d65e6504","kit/modules/xlndr-labo.js?v=84f8bf19","kit/modules/xlndr-consent.js?v=aa211432","kit/modules/xlndr-install.js?v=de43ff9e","kit/modules/xlndr-signal.js?v=af685ecc","kit/modules/xlndr-socle.js?v=b6887792","kit/collecte.json","kit/legal.css","kit/themes/themes.json"]};

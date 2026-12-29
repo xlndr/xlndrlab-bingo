@@ -18,10 +18,15 @@
     var d = document.createElement('div'); d.id = 'xc-dlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     d.style.cssText = 'position:fixed;inset:auto 0 0 0;z-index:99999;background:#fff;color:#222;padding:16px;font:16px/1.4 system-ui;box-shadow:0 -4px 16px #0005';
     var b = 'flex:1;padding:12px;font:inherit;border:2px solid #222;background:#eee;color:#222;border-radius:6px';
-    d.innerHTML = '<p><b>Tes données, ton choix.</b> On mesure des totaux anonymes (sans pop-up). Avec ton accord, on garde aussi ton usage détaillé (appareil, écrans vus, durée) pour améliorer l\'app. Tu peux changer d\'avis dans « Mes choix ».</p>' +
+    d.innerHTML = '<p><b>Tes données, ton choix.</b> On mesure des totaux anonymes (sans pop-up). Ce choix ne concerne que les données plus détaillées que cette app prévoit, si elle en prévoit : elles sont listées dans sa page Confidentialité. Tu peux changer d\'avis dans « Mes choix ».</p>' +
       '<label><input type="checkbox" id="xc-c"> Relier à mon compte xlndr lab si je suis connecté·e</label>' +
-      '<div style="display:flex;gap:8px;margin-top:12px"><button id="xc-r" style="' + b + '">Refuser</button><button id="xc-a" style="' + b + '">Accepter</button></div>';
-    document.body.appendChild(d);
+      '<div id="xc-bar"><button id="xc-r">Refuser</button><button id="xc-a">Accepter</button></div>';
+    // Styles posés par le DOM (style.cssText), jamais en attribut : compatible avec une CSP « style-src 'self' » (apps avec serveur).
+    d.querySelector('#xc-bar').style.cssText = 'display:flex;gap:8px;margin-top:12px';
+    d.querySelector('#xc-r').style.cssText = b; d.querySelector('#xc-a').style.cssText = b;
+    // « Mes choix » ouvert depuis une fenêtre modale <dialog> : une fenêtre modale rend le reste de la page inerte, la barre doit donc y vivre.
+    var modale = null; try { modale = document.querySelector('dialog:modal'); } catch (e) { modale = document.querySelector('dialog[open]'); }
+    (modale || document.body).appendChild(d);
     d.querySelector('#xc-r').onclick = function () { ecrire({ niveau3: false, compte: false }); };
     d.querySelector('#xc-a').onclick = function () { ecrire({ niveau3: true, compte: d.querySelector('#xc-c').checked }); };
   }
