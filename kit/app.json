@@ -1,0 +1,28 @@
+{
+ "format": "xlndr-app/v1",
+ "app": "bingo",
+ "nom": "Bingo famille",
+ "version": "0.1.2",
+ "adresse": "xlndr.github.io",
+ "origines": [
+  "https://xlndr.github.io"
+ ],
+ "theme": "bingo",
+ "accent": "#ffb703",
+ "consentement": 1,
+ "legal": "modele",
+ "hebergeur": "github",
+ "options": [
+  "signalement"
+ ],
+ "exceptions": [],
+ "lab": {
+  "url": "https://xlndr.github.io/xlndrlab-bingo/",
+  "texte": "Tire les boules, coche les grilles, en famille.",
+  "cat": [
+   "jeux"
+  ],
+  "util": "peu",
+  "icone": "img/bingo.png"
+ }
+}
