@@ -3,7 +3,7 @@
 PWA statique, 0 serveur, hors ligne. Un·e animateur·rice tire les boules (voix facultative), les joueur·euses cochent leurs grilles papier.
 
 - En ligne : https://xlndr.github.io/xlndrlab-bingo/ (GitHub Pages, branche `main`, racine)
-- Version : 0.1.2 (voir `package.json` et `version` dans `sw.js`, les deux doivent rester identiques)
+- Version : 0.1.3 (voir `package.json` et `version` dans `sw.js`, les deux doivent rester identiques)
 - Hérite du socle xlndr lab : kit (thèmes, saison), compte xlndr lab facultatif, consentement 3 niveaux, installation, page légale
 - Mode mesure : `kit/collecte.json` a `envoi_auto_n1: false`, donc rien ne quitte le téléphone. Activer = accord du pilote, app par app
 
