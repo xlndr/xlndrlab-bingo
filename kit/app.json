@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "bingo",
  "nom": "Bingo famille",
- "version": "0.1.3",
+ "version": "0.1.4",
  "adresse": "xlndr.github.io",
  "origines": [
   "https://xlndr.github.io"

@@ -24,6 +24,9 @@
     // Styles posés par le DOM (style.cssText), jamais en attribut : compatible avec une CSP « style-src 'self' » (apps avec serveur).
     d.querySelector('#xc-bar').style.cssText = 'display:flex;gap:8px;margin-top:12px';
     d.querySelector('#xc-r').style.cssText = b; d.querySelector('#xc-a').style.cssText = b;
+    // Cibles tactiles d'au moins 44 px (02/01/2027) : toute la ligne se touche, la case est agrandie.
+    d.querySelector('label').style.cssText = 'display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0';
+    d.querySelector('#xc-c').style.cssText = 'width:28px;height:28px;flex:none;margin:0';
     // « Mes choix » ouvert depuis une fenêtre modale <dialog> : une fenêtre modale rend le reste de la page inerte, la barre doit donc y vivre.
     var modale = null; try { modale = document.querySelector('dialog:modal'); } catch (e) { modale = document.querySelector('dialog[open]'); }
     (modale || document.body).appendChild(d);

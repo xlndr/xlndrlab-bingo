@@ -17,3 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm test
+      - name: Cibles tactiles d'au moins 44 px, Chromium (Android) et WebKit (iPhone)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium webkit
+          node test/cibles.cjs .
